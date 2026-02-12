@@ -1,5 +1,7 @@
-import { effect } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { effect, inject } from '@angular/core';
 import {
+  patchState,
   signalStore,
   signalStoreFeature,
   withHooks,
@@ -17,15 +19,21 @@ export interface SequenceState {
     data: any | null;
     submit?: boolean;
   } | null;
+  submitted: boolean;
 }
 
 export function withSequenceState<_>() {
   return signalStoreFeature(
     withState<SequenceState>(() => ({
       currentValidationResult: null,
+      submitted: false,
     })),
-    withMethods((store) => ({
-      continueToNextStep() {},
+    withMethods((store, httpClient = inject(HttpClient)) => ({
+      continueToNextStep() {
+        httpClient.post('badurl', {}).subscribe(() => {
+          patchState(store, { submitted: true });
+        });
+      },
     })),
     withHooks((store) => ({
       onInit: () => {
