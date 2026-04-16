@@ -339,4 +339,17 @@
 <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
 
 
+<section style="max-width: 700px; margin: 0 auto 3rem; padding: 1rem; text-align: center;">
+  <h2>Counter store</h2>
+  <p>
+    Count: <strong>{{ counter.count() }}</strong>
+    / threshold: <strong>{{ counter.threshold() }}</strong>
+  </p>
+  <p>
+    <em>An effect inside the store calls <code>reset()</code> when the count
+    reaches the threshold — same pattern the tests cover.</em>
+  </p>
+  <button type="button" (click)="counter.increment()">Increment</button>
+</section>
+
 <router-outlet />

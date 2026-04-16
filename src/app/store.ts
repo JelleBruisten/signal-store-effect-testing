@@ -6,7 +6,6 @@ import {
   withMethods,
   withState,
 } from '@ngrx/signals';
-import { withTestingTools } from './testing-tools';
 
 export interface SequenceState {
   /**
@@ -28,7 +27,6 @@ export function withSequenceState<_>() {
     withMethods((store) => ({
       continueToNextStep() {},
     })),
-    withTestingTools(),
     withHooks((store) => ({
       onInit: () => {
         effect(() => {
